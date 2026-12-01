@@ -16,8 +16,6 @@ Install the toolchain:
 mise install
 ```
 
-If mise is not activated in your shell, prefix commands with `mise exec --`.
-
 ## Tasks
 
 ```sh
@@ -43,21 +41,6 @@ share one input file, as AoC serves one input per day.
 Add a day by writing `Aoc2026/DayNN.lean` with a `parse` and a `partN`, then
 registering an arm in `solve` in `Main.lean`.
 
-## Layout
+## AI Use
 
-```
-AocKit.lean          helper-lib root
-AocKit/Parse.lean    pure string -> data (words, lines, blocks, numbers)
-AocKit/Input.lean    file loading (IO wrappers over Parse)
-AocKit/Cli.lean      argument parsing
-Tests/Main.lean      AocKit test suite (`mise run test`)
-Aoc2026.lean         solution library root
-Aoc2026/Basic.lean   solution source
-Aoc2026/DayOne.lean  day 1
-Main.lean            executable entry point (`aoc2026`)
-lakefile.toml        Lake package configuration
-data/                puzzle inputs (git-ignored except .gitkeep)
-
-`AocKit` is deliberately free of puzzle logic so it can be lifted into its own
-package and reused across years. Solutions live in `Aoc2026`.
-```
+I've used an LLM to setup the aockit repeatable code and the project tooling. Solutions are my own work.
