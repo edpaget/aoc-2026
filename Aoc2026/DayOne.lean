@@ -18,38 +18,27 @@ open AocKit
 def parse (path : System.FilePath) : IO (Array Nat) :=
   Input.readNatLines path
 
-def vkCmp {V K : Type} [Ord V] [Ord K] (a b : V × K) : Ordering :=
-  match compare a.1 b.1 with
-    | Ordering.eq => compare a.2 b.2
-    | ord => ord
-
 def valueCounted (ns : Array Nat) : Std.HashMap Nat Nat :=
   ns.foldl (init := ∅) fun acc num =>
-    acc.alter num fun
-      | none => some 1
-      | some n => some (n + 1)
+    acc.alter num fun v => some (v.getD 0 + 1)
 
 def topN {K V : Type} [BEq K] [Hashable K] [Ord V] [Ord K]
-    (m : Std.HashMap K V) (n : Nat) : Std.TreeSet (V × K) vkCmp :=
-    if n == 0 then ∅
-    else
-      m.fold (init := (∅ : Std.TreeSet (V × K) vkCmp)) fun acc k v =>
-      let candidate := (v, k)
-      if acc.size < n then
-        acc.insert candidate
+    (m : Std.HashMap K V) (n : Nat) : Std.TreeSet (V × K) lexOrd.compare :=
+  m.fold (init := (∅ : Std.TreeSet (V × K) lexOrd.compare)) fun acc k v =>
+  let candidate := (v, k)
+  if acc.size < n then
+    acc.insert candidate
+  else
+    match acc.min? with
+    | some smallest =>
+      if lexOrd.compare candidate smallest == Ordering.gt then
+        (acc.erase smallest).insert candidate
       else
-        match acc.min? with
-        | some smallest =>
-          if vkCmp candidate smallest == Ordering.gt then
-            (acc.erase smallest).insert candidate
-          else
-            acc
-        | none => acc
+        acc
+    | none => acc
 
 /-- Day 1 part 1: find the three most common numbers and take their product. -/
 def part1 (ns : Array Nat) : Nat :=
-  (topN (valueCounted ns) 3).iter
-    |>.map Prod.snd
-    |>.fold (init := 1) (· * ·)
+  (topN (valueCounted ns) 3).foldl (init := 1) fun acc (_, k) => acc * k
 
 end Aoc2026.DayOne
