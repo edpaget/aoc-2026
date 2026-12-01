@@ -1,0 +1,18 @@
+[tools]
+lean = "4.36.0"
+
+[tasks.build]
+description = "Build the library and executable"
+run = "lake build"
+
+[tasks.run]
+description = "Run the aoc2026 executable"
+run = "lake exe aoc2026"
+
+[tasks.clean]
+description = "Remove build artifacts"
+run = "lake clean"
+
+[tasks.deps]
+description = "Fetch/update dependencies and refresh the manifest"
+run = "lake update"
