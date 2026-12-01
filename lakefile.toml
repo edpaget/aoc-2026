@@ -1,10 +1,20 @@
 name = "Aoc2026"
 version = "0.1.0"
 defaultTargets = ["aoc2026"]
+testDriver = "tests"
 
+# Reusable plumbing: file loading, CLI parsing. No puzzle logic.
+[[lean_lib]]
+name = "AocKit"
+
+# Puzzle solutions.
 [[lean_lib]]
 name = "Aoc2026"
 
 [[lean_exe]]
 name = "aoc2026"
 root = "Main"
+
+[[lean_exe]]
+name = "tests"
+root = "Tests.Main"

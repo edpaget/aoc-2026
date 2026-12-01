@@ -9,6 +9,10 @@ run = "lake build"
 description = "Run the aoc2026 executable"
 run = "lake exe aoc2026"
 
+[tasks.test]
+description = "Build everything and run the AocKit test suite"
+run = "lake test"
+
 [tasks.clean]
 description = "Remove build artifacts"
 run = "lake clean"
