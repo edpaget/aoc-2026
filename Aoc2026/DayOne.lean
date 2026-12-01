@@ -22,23 +22,28 @@ def valueCounted (ns : Array Nat) : Std.HashMap Nat Nat :=
   ns.foldl (init := ∅) fun acc num =>
     acc.alter num fun v => some (v.getD 0 + 1)
 
-def topN {K V : Type} [BEq K] [Hashable K] [Ord V] [Ord K]
-    (m : Std.HashMap K V) (n : Nat) : Std.TreeSet (V × K) lexOrd.compare :=
-  m.fold (init := (∅ : Std.TreeSet (V × K) lexOrd.compare)) fun acc k v =>
+def topN {K V : Type} [BEq K] [Hashable K]
+    (cmp : V × K -> V × K -> Ordering) (m : Std.HashMap K V) (n : Nat) : 
+    Std.TreeSet (V × K) cmp :=
+  m.fold (init := (∅ : Std.TreeSet (V × K) cmp)) fun acc k v =>
   let candidate := (v, k)
   if acc.size < n then
     acc.insert candidate
   else
     match acc.min? with
-    | some smallest =>
-      if lexOrd.compare candidate smallest == Ordering.gt then
-        (acc.erase smallest).insert candidate
+    | some weakest =>
+      if cmp candidate weakest == Ordering.gt then
+        (acc.erase weakest).insert candidate
       else
         acc
     | none => acc
 
 /-- Day 1 part 1: find the three most common numbers and take their product. -/
 def part1 (ns : Array Nat) : Nat :=
-  (topN (valueCounted ns) 3).foldl (init := 1) fun acc (_, k) => acc * k
+  (topN lexOrd.compare (valueCounted ns) 3).foldl (init := 1) fun acc (_, k) => acc * k
+
+/-- Day 1 part 2: find the three least common numbers and take their product. -/
+def part2 (ns : Array Nat) : Nat :=
+  (topN lexOrd.opposite.compare (valueCounted ns) 3).foldl (init := 1) fun acc (_, k) => acc * k
 
 end Aoc2026.DayOne
