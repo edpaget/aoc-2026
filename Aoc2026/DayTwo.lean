@@ -41,13 +41,23 @@ def parse (path : System.FilePath) : IO (Array Color) := do
   | .ok cs => return cs
   | .error e => throw <| .userError s!"{path}: {e}"
 
-/-- Part 1: find the distance travelled given the input program. -/
-def part1 (cs : Array Color) : Nat := Id.run do
+def distance (cs : Array Color) : Nat := Id.run do
   let mut start : Color := .red
   let mut distance : Nat := 0
   for dest in cs do
     distance := distance + Color.distance start dest
     start := dest
   return distance
-   
+ 
+/-- Part 1: find the distance travelled given the input program. -/
+def part1 (cs : Array Color) : Nat :=
+  distance cs
+
+/-- Part 2: sort the program to find the longest possible distance. -/
+def part2 (cs : Array Color) : Nat :=
+  let sorted := (cs.qsort fun c1 c2 =>
+    if c2 == .red then false else
+    c1 == .red || c2.ctorIdx < c1.ctorIdx)
+  distance sorted
+  
 end Aoc2026.DayTwo
