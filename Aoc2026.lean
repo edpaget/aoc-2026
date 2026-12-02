@@ -2,3 +2,4 @@
 -- Import modules here that should be built as part of the library.
 import Aoc2026.Basic
 import Aoc2026.DayOne
+import Aoc2026.DayTwo
