@@ -42,8 +42,8 @@ def blocks (s : String) : Array String :=
 /-- Apply `f` to every element, reporting the 1-based index of the first
 failure. Deliberately not `filterMap` — a puzzle input with a bad line should
 be an error, not a silently dropped or zeroed element. -/
-def allBy {α : Type} (f : String → Option α) (what : String)
-    (xs : Array String) : Except String (Array α) :=
+def allBy {α β : Type} (f : β → Option α) (what : String)
+    (xs : Array β) : Except String (Array α) :=
   xs.zipIdx.foldlM (fun acc (x, i) =>
     match f x with
     | some v => .ok (acc.push v)

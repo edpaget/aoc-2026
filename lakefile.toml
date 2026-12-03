@@ -3,6 +3,11 @@ version = "0.1.0"
 defaultTargets = ["aoc2026"]
 testDriver = "tests"
 
+# `lake lint` runs lean-fmt's linter. Guillemets are required: `lean-fmt` is
+# not a legal Lean identifier.
+lintDriver = "«lean-fmt»/«lean-fmt»"
+lintDriverArgs = ["check"]
+
 # Reusable plumbing: file loading, CLI parsing. No puzzle logic.
 [[lean_lib]]
 name = "AocKit"
@@ -18,3 +23,10 @@ root = "Main"
 [[lean_exe]]
 name = "tests"
 root = "Tests.Main"
+
+# Formatter and style linter. The tag names the exact toolchain it renders
+# through, so it must be bumped in lockstep with `lean-toolchain`.
+[[require]]
+name = "lean-fmt"
+git = "https://github.com/jcreinhold/lean-fmt"
+rev = "v4.36.0-fmt.2"
