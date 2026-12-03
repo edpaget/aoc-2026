@@ -11,8 +11,7 @@ namespace AocKit.Parse
 
 /-- Whitespace-separated, non-empty tokens. -/
 def words (s : String) : Array String :=
-  (s.split Char.isWhitespace).toArray.filterMap fun w =>
-    if w.isEmpty then none else some w.toString
+  (s.split Char.isWhitespace).toArray.filterMap fun w => if w.isEmpty then none else some w.toString
 
 /-- Split on `sep`, trimming each field and dropping empties.
 Handles `"1, 2,,3"` the way you would want. -/
@@ -42,12 +41,9 @@ def blocks (s : String) : Array String :=
 /-- Apply `f` to every element, reporting the 1-based index of the first
 failure. Deliberately not `filterMap` — a puzzle input with a bad line should
 be an error, not a silently dropped or zeroed element. -/
-def allBy {α β : Type} (f : β → Option α) (what : String)
-    (xs : Array β) : Except String (Array α) :=
-  xs.zipIdx.foldlM (fun acc (x, i) =>
-    match f x with
-    | some v => .ok (acc.push v)
-    | none => .error s!"item {i + 1}: expected {what}, got {x.quote}") #[]
+def allBy {α β : Type} [Repr β] (f : β → Option α) (what : String) (xs : Array β) :
+    Except String (Array α) :=
+  xs.mapIdxM fun i x => (f x).getDM (throw s!"item {i + 1} : expected {what}, got {repr x}")
 
 /-- All whitespace-separated tokens as `Nat`s. -/
 def nats (s : String) : Except String (Array Nat) :=
