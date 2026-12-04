@@ -27,6 +27,9 @@ def solve (day part : Nat) (path : System.FilePath) : IO (Option String) :=
   | 3, 1 => do
     let ns ← Aoc2026.DayThree.parse path
     return some (toString (Aoc2026.DayThree.part1 ns))
+  | 3, 2 => do
+    let ns ← Aoc2026.DayThree.parse path
+    return some (toString (Aoc2026.DayThree.part2 ns))
   | _, _ => return none
 
 private def fail (msg : String) (withUsage : Bool := true) : IO UInt32 := do
